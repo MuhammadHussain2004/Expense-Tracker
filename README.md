@@ -1,4 +1,4 @@
-<h1 align="center">Welcome to Assignment03-Expense-Tracker 👋</h1>
+<h1 align="center">Welcome to Expense-Tracker Project 👋</h1>
 <p>
 </p>
 
