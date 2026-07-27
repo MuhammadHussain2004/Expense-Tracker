@@ -10,124 +10,99 @@ let expense = document.getElementById("expense");
 let cancelbtn = document.createElement("button");
 cancelbtn.innerHTML = "Cancel";
 
+function resetForm() {
+  title.value = "";
+  cost.value = "";
+  category.value = category[0].value;
+  date.value = "";
+  expensebtn.innerHTML = "Add Expense";
+  expensebtn.onclick = addExpense;
+  cancelbtn.remove();
+}
+
 function setBudget() {
   if (!/^\d+(\.\d+)?$/.test(totalBudget.value)) {
     alert("please insert the correct amount");
     return;
   }
 
-  //main logic
-
   if (expense.innerText <= Number(totalBudget.value)) {
     budget.innerHTML = totalBudget.value;
-    balance.innerText = budget.innerText - expense.innerText;
+    balance.innerText = Number(budget.innerText) - Number(expense.innerText);
   } else {
     alert("please insert amount that is greater than the current Expenses");
   }
-
-  // main logic end
-
   totalBudget.value = "";
 }
 
-expensebtn.onclick = function addExpense() {
-  let tbody = document.getElementById("tbody");
-
-  let tr = document.createElement("tr");
-
-  let titleValue = document.createElement("td");
-  let costValue = document.createElement("td");
-  let categoryValue = document.createElement("td");
-  let dateValue = document.createElement("td");
-  let actionButtons = document.createElement("td");
-
+function addExpense() {
   if (
-    Number(budget.innerText)===0 ||
+    Number(budget.innerText) === 0 ||
     !/^\d+(\.\d+)?$/.test(budget.innerHTML)
   ) {
     alert("please set budget first");
     return;
-  } 
-  else if (title.value.trim() === "") {
+  }
+  if (title.value.trim() === "") {
     alert("please write the title of the product");
     return;
-  } else if (!/^\d+(\.\d+)?$/.test(cost.value)) {
+  }
+  if (!/^\d+(\.\d+)?$/.test(cost.value)) {
     alert("please enter the correct cost");
     return;
-  } else if (category.value === category[0].value) {
+  }
+  if (category.value === category[0].value) {
     alert("please select category");
     return;
-  } else if (date.value.trim() === "") {
+  }
+  if (date.value.trim() === "") {
     alert("Enter the Date");
     return;
-  } else if (Number(cost.value) > Number(balance.innerText)) {
-    alert(
-      "Expense is exceeding Total Budget. Either increase Total Budget or insert less Product price",
-    );
+  }
+  if (Number(cost.value) > Number(balance.innerText)) {
+    alert("Expense is exceeding Total Budget.");
     return;
   }
 
-  titleValue.innerHTML = title.value;
-  costValue.innerHTML = cost.value;
-  categoryValue.innerHTML = category.value;
-  dateValue.innerHTML = date.value.split("-").reverse().join("-");
-
+  let tbody = document.getElementById("tbody");
+  let tr = document.createElement("tr");
+  let actionButtons = document.createElement("td");
   let edit = document.createElement("button");
   let dlt = document.createElement("button");
 
+  ["title", "cost", "category"].forEach(function (id) {
+    let td = document.createElement("td");
+    td.innerHTML = document.getElementById(id).value;
+    tr.appendChild(td);
+  });
+
+  let dateTd = document.createElement("td");
+  dateTd.innerHTML = date.value.split("-").reverse().join("-");
+  tr.appendChild(dateTd);
+
   edit.innerHTML = "edit";
   dlt.innerHTML = "Delete";
-
-  tr.appendChild(titleValue);
-  tr.appendChild(costValue);
-  tr.appendChild(categoryValue);
-  tr.appendChild(dateValue);
-
   actionButtons.appendChild(edit);
   actionButtons.appendChild(dlt);
-
   tr.appendChild(actionButtons);
   tbody.appendChild(tr);
 
   expense.innerHTML = Number(expense.innerHTML) + Number(cost.value);
   balance.innerText = Number(budget.innerText) - Number(expense.innerText);
 
-  title.value = "";
-  cost.value = "";
-  category.value = category[0].value;
-  date.value = "";
+  resetForm();
 
   dlt.onclick = function () {
+    let deletedCost = Number(this.parentNode.parentNode.cells[1].innerText);
     this.parentNode.parentNode.remove();
-    expense.innerText =
-      Number(expense.innerText) -
-      Number(this.parentNode.parentNode.cells[1].innerText);
-    balance.innerText =
-      Number(balance.innerText) +
-      Number(this.parentNode.parentNode.cells[1].innerText);
-    expensebtn.innerHTML = "Add Expense";
-    title.value = "";
-    cost.value = "";
-    category.value = category[0].value;
-    date.value = "";
-    cancelbtn.remove();
-    expensebtn.onclick = addExpense;
+    expense.innerText = Number(expense.innerText) - deletedCost;
+    balance.innerText = Number(balance.innerText) + deletedCost;
+    resetForm();
   };
 
   edit.onclick = function () {
     let editable = this.parentNode.parentNode;
-
-    expensebtn.after(cancelbtn);
-
-    cancelbtn.onclick = function () {
-      expensebtn.innerHTML = "Add Expense";
-      title.value = "";
-      cost.value = "";
-      category.value = category[0].value;
-      date.value = "";
-      cancelbtn.remove();
-      expensebtn.onclick = addExpense;
-    };
+    let editCost = Number(editable.cells[1].innerText);
 
     title.value = editable.cells[0].innerHTML;
     cost.value = editable.cells[1].innerHTML;
@@ -135,51 +110,41 @@ expensebtn.onclick = function addExpense() {
     date.value = editable.cells[3].innerHTML.split("-").reverse().join("-");
 
     expensebtn.innerHTML = "Save";
+    expensebtn.after(cancelbtn);
 
-    let editCost = Number(this.parentNode.parentNode.cells[1].innerText);
+    let tempExpense = Number(expense.innerText) - editCost;
+    let tempBalance = Number(balance.innerText) + editCost;
 
-    tempExpense = Number(expense.innerText) - editCost;
-    tempBalance = Number(balance.innerText) + editCost;
+    cancelbtn.onclick = resetForm;
 
     expensebtn.onclick = function () {
-      if (Number(cost.value) > Number(tempBalance)) {
+      if (Number(cost.value) > tempBalance) {
         alert(
           "Expense is exceeding Total Budget. Either increase Total Budget or insert less Product price",
         );
         return;
       }
 
-      tempExpense += Number(cost.value);
-      tempBalance -= Number(cost.value);
-
-      expense.innerText = tempExpense;
-      balance.innerText = tempBalance;
+      expense.innerText = tempExpense + Number(cost.value);
+      balance.innerText = tempBalance - Number(cost.value);
 
       editable.cells[0].innerHTML = title.value;
       editable.cells[1].innerHTML = cost.value;
       editable.cells[2].innerText = category.value;
       editable.cells[3].innerHTML = date.value.split("-").reverse().join("-");
 
-      expensebtn.innerHTML = "Add Expense";
-      title.value = "";
-      cost.value = "";
-      category.value = category[0].value;
-      date.value = "";
-      expensebtn.onclick = addExpense;
-      cancelbtn.remove();
+      resetForm();
     };
   };
-};
+}
+
+expensebtn.onclick = addExpense;
 
 function filter() {
   let selected = document.getElementById("filterOption").value;
-  let rows = Array.from(document.getElementById("tbody").rows);
 
-  rows.forEach(function (row) {
-    if (selected === "All" || selected === row.cells[2].innerText) {
-      row.style.display = "";
-    } else {
-      row.style.display = "none";
-    }
+  Array.from(document.getElementById("tbody").rows).forEach(function (row) {
+    row.style.display =
+      selected === "All" || selected === row.cells[2].innerText ? "" : "none";
   });
 }
