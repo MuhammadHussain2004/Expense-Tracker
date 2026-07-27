@@ -42,12 +42,13 @@ expensebtn.onclick = function addExpense() {
   let actionButtons = document.createElement("td");
 
   if (
-    budget.innerHTML.trim() === "" ||
+    Number(budget.innerText)===0 ||
     !/^\d+(\.\d+)?$/.test(budget.innerHTML)
   ) {
     alert("please set budget first");
     return;
-  } else if (title.value.trim() === "") {
+  } 
+  else if (title.value.trim() === "") {
     alert("please write the title of the product");
     return;
   } else if (!/^\d+(\.\d+)?$/.test(cost.value)) {
