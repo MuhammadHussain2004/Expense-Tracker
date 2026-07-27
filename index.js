@@ -8,7 +8,7 @@ let expensebtn = document.getElementById("expensebtn");
 let balance = document.getElementById("balance");
 let expense = document.getElementById("expense");
 let cancelbtn = document.createElement("button");
-    cancelbtn.innerHTML = "Cancel";
+cancelbtn.innerHTML = "Cancel";
 
 function setBudget() {
   if (!/^\d+(\.\d+)?$/.test(totalBudget.value)) {
@@ -104,28 +104,25 @@ expensebtn.onclick = function addExpense() {
     balance.innerText =
       Number(balance.innerText) +
       Number(this.parentNode.parentNode.cells[1].innerText);
-expensebtn.innerHTML = "Add Expense";
-      title.value = "";
-      cost.value = "";
-  category.value = category[0].value;
-      date.value = "";
-      cancelbtn.remove();
-      expensebtn.onclick = addExpense;
-
-
+    expensebtn.innerHTML = "Add Expense";
+    title.value = "";
+    cost.value = "";
+    category.value = category[0].value;
+    date.value = "";
+    cancelbtn.remove();
+    expensebtn.onclick = addExpense;
   };
 
   edit.onclick = function () {
     let editable = this.parentNode.parentNode;
 
-    
     expensebtn.after(cancelbtn);
 
     cancelbtn.onclick = function () {
       expensebtn.innerHTML = "Add Expense";
       title.value = "";
       cost.value = "";
-  category.value = category[0].value;
+      category.value = category[0].value;
       date.value = "";
       cancelbtn.remove();
       expensebtn.onclick = addExpense;
@@ -165,7 +162,7 @@ expensebtn.innerHTML = "Add Expense";
       expensebtn.innerHTML = "Add Expense";
       title.value = "";
       cost.value = "";
-  category.value = category[0].value;
+      category.value = category[0].value;
       date.value = "";
       expensebtn.onclick = addExpense;
       cancelbtn.remove();
