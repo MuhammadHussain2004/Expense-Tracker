@@ -1,3 +1,7 @@
+const today = new Date();
+let tDate = document.getElementById("currentDate");
+tDate.innerText = today.toDateString();
+
 let title = document.getElementById("title");
 let cost = document.getElementById("cost");
 let category = document.getElementById("category");
@@ -66,21 +70,27 @@ function addExpense() {
 
   let tbody = document.getElementById("tbody");
   let tr = document.createElement("tr");
+  tr.classList.add("tableRow");
   let actionButtons = document.createElement("td");
+  actionButtons.classList.add("tableData");
   let edit = document.createElement("button");
+  edit.classList.add("tableBtn");
   let dlt = document.createElement("button");
+  dlt.classList.add("tableBtn");
 
   ["title", "cost", "category"].forEach(function (id) {
     let td = document.createElement("td");
+    td.classList.add("tableData");
     td.innerHTML = document.getElementById(id).value;
     tr.appendChild(td);
   });
 
   let dateTd = document.createElement("td");
+  dateTd.classList.add("tableData");
   dateTd.innerHTML = date.value.split("-").reverse().join("-");
   tr.appendChild(dateTd);
 
-  edit.innerHTML = "edit";
+  edit.innerHTML = "Edit";
   dlt.innerHTML = "Delete";
   actionButtons.appendChild(edit);
   actionButtons.appendChild(dlt);

@@ -8,57 +8,82 @@
     <title>Expense Tracker</title>
   </head>
   <body>
-    <input id="totalBudget" type="number" placeholder="Enter Total Amount" />
-    <button onclick="setBudget()">Set Budget</button>
-    <input id="title" type="text" placeholder="Enter Title of product" />
-    <input id="cost" type="number" placeholder="cost of Amount" />
-    <select id="category">
-      <option selected disabled>Select category</option>
-      <option>Food & Dining</option>
-      <option>Transport</option>
-      <option>Shopping</option>
-      <option>Utilities</option>
-      <option>Healthcare</option>
-      <option>Education</option>
-      <option>Entertainment</option>
-      <option>Other</option>
-    </select>
-    <input id="date" type="date" />
-     
-    <button id="expensebtn">Add Expense</button>
+    <div class="heading">
+      <h2>EXPENSE TRACKER</h2>
+      <h4 id="currentDate"></h4>
+    </div>
+    <div class="container">
+      <div class="set">
+        <input
+          id="totalBudget"
+          type="number"
+          placeholder="Enter Total Amount"
+        />
+        <button onclick="setBudget()">Set Budget</button>
+      </div>
+      <div class="calc">
+        <h2>
+          Total Budget<br />
+          <span id="budget">0</span>
+        </h2>
+        <h2>
+          Expenses<br />
+          <span id="expense">0</span>
+        </h2>
+        <h2>
+          Balance<br />
+          <span id="balance">0</span>
+        </h2>
+      </div>
+      <div class="fields">
+        <input id="title" type="text" placeholder="Enter Title of product" />
+        <input id="cost" type="number" placeholder="cost of Amount" />
+        <select id="category">
+          <option selected disabled>Select category</option>
+          <option>Food & Dining</option>
+          <option>Transport</option>
+          <option>Shopping</option>
+          <option>Utilities</option>
+          <option>Healthcare</option>
+          <option>Education</option>
+          <option>Entertainment</option>
+          <option>Other</option>
+        </select>
+        <input id="date" type="date" />
 
-    <h2>Total Budget: <span id="budget" >0</span></h2>
-    <h2>Expenses: <span id="expense">0</span></h2>
-    <h2 >Balance: <span id="balance">0</span></h2>
+        <button id="expensebtn">Add Expense</button>
+      </div>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Expense Name</th>
-          <th>Amount</th>
-          <th>Category</th>
-          <th>Date</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody id="tbody"></tbody>
-    </table>
-
-    <label>Total: </label>
-
-    <label for=""
-      >filter by Category
-      <select id="filterOption" onchange=filter()>
-    <option>All</option>
-      <option>Food & Dining</option>
-      <option>Transport</option>
-      <option>Shopping</option>
-      <option>Utilities</option>
-      <option>Healthcare</option>
-      <option>Education</option>
-      <option>Entertainment</option>
-      <option>Other</option>
-    </select>
-    </label>
+      <div class="filter">
+        <label
+          >Filter by Category
+          <select id="filterOption" onchange="filter()">
+            <option>All</option>
+            <option>Food & Dining</option>
+            <option>Transport</option>
+            <option>Shopping</option>
+            <option>Utilities</option>
+            <option>Healthcare</option>
+            <option>Education</option>
+            <option>Entertainment</option>
+            <option>Other</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-container">
+        <table border>
+          <thead>
+            <tr>
+              <th>Expense Name</th>
+              <th>Amount</th>
+              <th>Category</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
   </body>
 </html>
