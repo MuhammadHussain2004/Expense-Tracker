@@ -10,6 +10,10 @@ body {
   background-color: #080e1a;
   color: white;
   font-family: poppins, Arial, Helvetica, sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 
@@ -31,27 +35,43 @@ body {
 }
 
 .container {
-  width: 100vw;
-  height: 90vh;
-  margin: auto;
+  flex: 1;
   display: flex;
+}
+
+.container,
+.left,
+.right,
+.table-container {
+  min-height: 0;
+}
+
+.left,
+.right {
+  width: 50%;
 }
 
 .left
 {
-width: 50%;
 padding: 20px;
+overflow-y: auto;
 }
 
 .right{
-  width: 50%;
   padding: 10px;
+  display: flex;
+  flex-direction: column;
 }
 
 .set {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.set input,
+.set button {
+  min-width: 0;
 }
 
 .set input {
@@ -130,8 +150,8 @@ padding: 20px;
 
  input[type="date"]::-webkit-calendar-picker-indicator {
     position: absolute;
-   width: 50%;
-   height: 7%;
+   width: 43%;
+   height: 6%;
   opacity: 0;
   cursor: pointer;
   
@@ -179,7 +199,7 @@ font-size: 20px;
 
 .table-container {
   margin-top: 15px;
-  height: 80vh;
+  flex: 1;
   overflow: auto;
 }
 
@@ -197,6 +217,7 @@ thead {
   top: 0;
 }
 
+
 .tableRow {
   background-color: #0f1c2d;
 }
@@ -207,11 +228,18 @@ th {
   font-size: 15px;
 }
 
+
 .tableData {
   text-align: center;
   padding: 5px;
   font-size: 15px;
 }
+
+.tableData:last-child {
+ white-space: nowrap;
+ text-align: center;
+}
+
 
 .tableBtn {
   padding: 5px 15px;
@@ -220,7 +248,7 @@ th {
   border: none;
   background-color: #6366f1;
   color: white;
-  margin-left: 10px;
+  margin: 0 5px;
   cursor: pointer;
 }
 
@@ -230,14 +258,252 @@ th {
 }
 
 
-@media(max-width: 1920px){body{zoom: 1.25;}}
-@media(max-width:1920px){body{zoom: 1.25;}}
-@media(max-width:1600px){body{zoom: 1.041;}}
-@media(max-width:1440px){body{zoom: 0.937;}}
-@media(max-width:1280px){body{zoom: 0.833;}}
-@media(max-width:1024px){body{zoom: 0.666;}}
-@media(max-width:768px){body{zoom: 0.5;}}
-@media(max-width:640px){body{zoom: 0.416;}}
-@media(max-width:430px){body{zoom: 0.279;}}
-@media(max-width:360px){body{zoom: 0.234;}}
-@media(width:1536px){body{zoom: 0;}}
+@media (min-width: 1601px) {
+  .container {
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+}
+
+
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .left {
+    padding: 12px;
+  }
+
+  .set {
+    margin-bottom: 5px;
+  }
+
+  .set input {
+    width: 45vw;
+    padding: 8px;
+    font-size: 18px;
+  }
+  .set button {
+    width: 13vw;
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  .calc {
+    margin-top: 3px;
+    gap: 8px;
+  }
+  .calc h2 {
+    font-size: 16px;
+    padding: 12px;
+    margin: 6px 0;
+  }
+
+  .fields {
+    gap: 12px;
+    padding: 15px;
+    margin: 3px 0;
+  }
+  .fields > * {
+    font-size: 16px;
+    padding: 10px;
+  }
+
+  .btns button {
+    font-size: 16px;
+    padding: 10px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  body {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .container {
+    flex: none;
+    flex-direction: column;
+  }
+  .left,
+  .right {
+    width: 100%;
+  }
+  .set {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .set input {
+    width: 90%;
+  }
+  .set button {
+    width: 90%;
+  }
+  .calc {
+    flex-wrap: wrap;
+  }
+  .calc h2 {
+    font-size: 18px;
+    flex: 1 1 30%;
+  }
+  .table-container {
+    flex: none;
+    height: 50vh;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .heading h2 {
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+
+  body {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .container {
+    flex: none;
+    flex-direction: column;
+  }
+  .left,
+  .right {
+    width: 100%;
+    padding: 15px;
+  }
+  .set {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .set input,
+  .set button {
+    width: 100%;
+    margin-left: 0;
+  }
+  .calc {
+    flex-direction: column;
+  }
+  .calc h2 {
+    width: 100%;
+    font-size: 16px;
+  }
+  .fields > * {
+    font-size: 16px;
+    padding: 12px;
+  }
+  .btns {
+    flex-direction: column;
+  }
+  .table-container {
+    flex: none;
+    height: 50vh;
+  }
+  th,
+  .tableData {
+    font-size: 12px;
+    padding: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .heading {
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+  }
+  .heading h2 {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+  .heading h4 {
+    font-size: 12px;
+  }
+  body {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .container {
+    flex: none;
+    flex-direction: column;
+  }
+  .left,
+  .right {
+    width: 100%;
+    padding: 10px;
+  }
+  .set {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .set input,
+  .set button {
+    width: 100%;
+    margin-left: 0;
+    font-size: 14px;
+  }
+  .calc {
+    flex-direction: column;
+    gap: 5px;
+  }
+  .calc h2 {
+    width: 100%;
+    font-size: 14px;
+    padding: 12px;
+    margin: 5px 0;
+  }
+  .fields {
+    gap: 10px;
+    padding: 10px;
+  }
+  .fields > * {
+    font-size: 14px;
+    padding: 10px;
+  }
+  .btns {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .btns button {
+    font-size: 14px;
+    padding: 10px;
+  }
+  .filter {
+    font-size: 12px;
+  }
+  .filter select {
+    font-size: 12px;
+  }
+  .table-container {
+    flex: none;
+    height: 45vh;
+    margin-top: 10px;
+  }
+  th,
+  .tableData {
+    font-size: 10px;
+    padding: 3px;
+  }
+  .tableBtn {
+    padding: 3px 8px;
+    font-size: 10px;
+    margin-left: 3px;
+  }
+}
+
+@media (max-width: 360px) {
+  .heading h2 {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+  .calc h2 {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .fields > * {
+    font-size: 12px;
+    padding: 8px;
+  }
+  th,
+  .tableData {
+    font-size: 9px;
+    padding: 2px;
+  }
+}
