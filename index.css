@@ -354,7 +354,6 @@ th {
     font-size: 18px;
     letter-spacing: 2px;
   }
-
   body {
     overflow-y: auto;
     overflow-x: hidden;
@@ -401,6 +400,7 @@ th {
     padding: 4px;
   }
 }
+
 
 @media (max-width: 480px) {
   .heading {
